@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Alisha ❤️</title>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.4)),
+              url('https://images.unsplash.com/photo-1501973801540-537f08ccae7b') center/cover no-repeat fixed;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #fff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* floating hearts */
+.heart {
+  position: absolute;
+  font-size: 28px;
+  animation: floatHeart linear infinite;
+}
+
+@keyframes floatHeart {
+  0% { transform: translateY(110vh); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-120px); opacity: 0; }
+}
+
+/* main box */
+.container {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(15px);
+  padding: 40px;
+  border-radius: 25px;
+  max-width: 90%;
+  text-align: center;
+}
+
+/* text */
+#text {
+  font-size: 24px;
+  line-height: 1.7;
+  min-height: 250px;
+}
+
+/* couple images */
+.gallery {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.gallery img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 2px solid #fff;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  transition: 0.3s;
+}
+
+.gallery img:hover {
+  transform: scale(1.2);
+}
+
+.couple {
+  font-size: 40px;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div id="text"></div>
+
+  <!-- 4 proposal images -->
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70">
+    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9">
+    <img src="https://images.unsplash.com/photo-1526045612212-70caf35c14df">
+    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2">
+  </div>
+
+  <div class="couple">💕 👩‍❤️‍👨 💕</div>
+</div>
+
+<script>
+const fullMessage = `Alisha... Aapse baat karna har baar mera din badal deta hai... 💕`;
+
+let j = 0;
+let displayedText = "";
+
+function typeEffect() {
+  const textElement = document.getElementById("text");
+  if (j < fullMessage.length) {
+    displayedText += fullMessage.charAt(j);
+    textElement.innerHTML = displayedText + '|';
+    j++;
+    setTimeout(typeEffect, 45);
+  } else {
+    textElement.innerHTML = displayedText;
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 6 + 8) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 15000);
+}
+
+window.onload = () => {
+  typeEffect();
+  setInterval(createHeart, 500);
+};
+</script>
+
+</body>
+</html>
